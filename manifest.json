@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "Kindle Page Capture to PDF",
+  "version": "1.2.0",
+  "description": "Capture visible Kindle Cloud Reader pages as screenshots and download them as a PDF. For personal educational use only.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://read.amazon.com/*",
+    "https://read.amazon.ca/*",
+    "https://read.amazon.co.uk/*",
+    "https://read.amazon.de/*",
+    "https://read.amazon.fr/*",
+    "https://read.amazon.it/*",
+    "https://read.amazon.es/*",
+    "https://read.amazon.co.jp/*",
+    "https://read.amazon.in/*",
+    "https://read.amazon.com.br/*",
+    "https://read.amazon.com.au/*",
+    "https://read.amazon.com.mx/*",
+    "https://read.amazon.nl/*",
+    "https://read.amazon.sg/*",
+    "https://read.amazon.com.tr/*",
+    "https://read.amazon.ae/*",
+    "https://read.amazon.sa/*",
+    "https://read.amazon.pl/*",
+    "https://read.amazon.se/*",
+    "https://read.amazon.eg/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://read.amazon.com/*",
+        "https://read.amazon.ca/*",
+        "https://read.amazon.co.uk/*",
+        "https://read.amazon.de/*",
+        "https://read.amazon.fr/*",
+        "https://read.amazon.it/*",
+        "https://read.amazon.es/*",
+        "https://read.amazon.co.jp/*",
+        "https://read.amazon.in/*",
+        "https://read.amazon.com.br/*",
+        "https://read.amazon.com.au/*",
+        "https://read.amazon.com.mx/*",
+        "https://read.amazon.nl/*",
+        "https://read.amazon.sg/*",
+        "https://read.amazon.com.tr/*",
+        "https://read.amazon.ae/*",
+        "https://read.amazon.sa/*",
+        "https://read.amazon.pl/*",
+        "https://read.amazon.se/*",
+        "https://read.amazon.eg/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
